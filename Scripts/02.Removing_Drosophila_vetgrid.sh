@@ -85,7 +85,6 @@ then
 fi
 
 # We align them to the reference file
-
 for i in $(cut -f3 "$METADATA" | grep -v "sample")
 do
 

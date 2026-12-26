@@ -58,13 +58,13 @@ ssh -T vetlinux05@pgnsrv043.vu-wien.ac.at << FOO
 cd ~/Bosco/Isolates_assembly/$POOL
 
 eval \$(conda shell.bash hook)
-conda activate gtdbtk-2.1.1
-
-export GTDBTK_DATA_PATH="/home/vetlinux05/Bosco/db/gtdbtk_r214_database"
+conda activate gtdbtk2
+export GTDBTK_DATA_PATH="/home/vetlinux05/Bosco/db/release226"
 
 gtdbtk classify_wf \
         --genome_dir 07.GTDB-Tk/Genomes \
         -x fasta \
+        --mash_db \${GTDBTK_DATA_PATH}/gtdb-tk-r226.msh \
         --out_dir 07.GTDB-Tk/output
 
 FOO

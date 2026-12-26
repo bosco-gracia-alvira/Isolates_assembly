@@ -57,12 +57,12 @@ done
 
 #Let's now look at N50 and L50. I use the program "assembly-stats". 
 # Since it is not implemented in Homebrew I have just installed it in conda base environment...
-
+eval "$(conda shell.bash hook)"
 conda activate base
 
 rm "$ASSEMBLY"/*.col
 
-for i in $(cut -f2 $METADATA | grep -v "sample")
+for i in $(cut -f3 $METADATA | grep -v "sample")
 do 
     echo "${i}" >> "$ASSEMBLY"/Name.col
     assembly-stats "$ASSEMBLY"/Assembled_genomes/${i}.fasta | grep "N50" >> "$ASSEMBLY"/N50.col

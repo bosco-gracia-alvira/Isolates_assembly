@@ -39,7 +39,7 @@ cd ~/Bosco/Isolates_assembly/$POOL
 eval \$(conda shell.bash hook)
 conda activate checkm2
 
-CHECKM2DB="/home/vetlinux05/Bosco/db/CheckM2_database/uniref100.KO.1.dmnd"
+export CHECKM2DB="/home/vetlinux05/Bosco/db/CheckM2_database/uniref100.KO.1.dmnd"
 
 checkm2 predict \
     --threads 20 \

@@ -86,12 +86,12 @@ then
 
 elif [[ "$POOL" =~ Pool_6[0-9][0-9] ]]
 then
-    # In this pool the raw reads were stored in fastq format. We link them to save space.
+    # In this pool the raw reads were stored in fastq format. Some samples were sequenced in several lanes, so we concatenate them
     rm -r "$RM"/fastq/*_?.fq.gz
     for i in $(cut -f3 "$METADATA" | grep -v "sample")
     do
-        cp "$RAW"/${i}/*_1.fq.gz "$RM"/fastq/${i}_1.fq.gz
-        cp "$RAW"/${i}/*_2.fq.gz "$RM"/fastq/${i}_2.fq.gz
+        cat "$RAW"/${i}/*_1.fq.gz >> "$RM"/fastq/${i}_1.fq.gz
+        cat "$RAW"/${i}/*_2.fq.gz >> "$RM"/fastq/${i}_2.fq.gz
     done
 fi
 
@@ -128,8 +128,8 @@ then
     mkdir "$WORKDIR"/"$POOL"/02.Rm_adapters
 fi
 
-mv "$RM"/fastq "$WORKDIR"/"$POOL"/02.Rm_adapters/
-mv "$RM"/fastq_clean "$WORKDIR"/"$POOL"/02.Rm_adapters/
-mv "$RM"/fastqc_clean "$WORKDIR"/"$POOL"/02.Rm_adapters/
+rsync  -r "$RM"/fastq/ "$WORKDIR"/"$POOL"/02.Rm_adapters/fastq/
+rsync  -r "$RM"/fastq_clean/ "$WORKDIR"/"$POOL"/02.Rm_adapters/fastq_clean/
+rsync  -r "$RM"/fastqc_clean/ "$WORKDIR"/"$POOL"/02.Rm_adapters/fastqc_clean/
 
 rm -r "$TEMP"

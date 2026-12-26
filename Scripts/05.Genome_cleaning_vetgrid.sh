@@ -87,7 +87,6 @@ do
                 --cluster-contigs
 done
 
-
 # Some of the assemblies are co-cultures of two or three genomes. I will bin them using centrifuge
 DIRTY=$(awk -F'\t' '$3 > 5 {print $1}' "$CHECKM"/quality_report.tsv | grep -v "Name")
 
